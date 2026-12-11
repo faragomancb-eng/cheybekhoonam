@@ -214,6 +214,7 @@ function pageShell({ title, description, canonical, robots = 'index, follow', og
     ${body}
   </main>
   ${footerHtml()}
+  <script>(function(){var a=document.querySelector('.topbar__link[aria-current="page"]');if(a&&a.scrollIntoView)a.scrollIntoView({inline:'center',block:'nearest',behavior:'instant'});})();</script>
 </body>
 </html>
 `;
