@@ -7,7 +7,7 @@
  */
 import { normalize, splitAliases } from './text.js';
 
-const LIST_FIELDS = ['translators', 'genres', 'moods', 'themes', 'warnings', 'films', 'awards', 'adaptations', 'alt_titles'];
+const LIST_FIELDS = ['translators', 'genres', 'moods', 'themes', 'warnings', 'films', 'awards', 'adaptations', 'alt_titles', 'related'];
 const VOCAB_FIELDS = { genres: 'genres', moods: 'moods', themes: 'themes', warnings: 'warnings', adaptations: 'adaptations' };
 const SCALE_FIELDS = ['pace', 'darkness', 'complexity'];
 const ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
@@ -150,6 +150,18 @@ export function buildCatalog(rows, vocab) {
       ...book.translators, ...book.films,
     ].join(' '), { stripPunctuation: true });
     books.push(book);
+  });
+
+  // Validate curated `related` links against the final catalog so typos fail loudly in `npm run validate`.
+  books.forEach((book, index) => {
+    if (!book.related.length) return;
+    const valid = [];
+    for (const rid of book.related) {
+      if (rid === book.id || !seen.has(rid)) {
+        issues.push({ level: 'warning', row: index + 1, id: book.id, field: 'related', message: `شناسه مرتبط «${rid}» در فهرست پیدا نشد و نادیده گرفته شد.` });
+      } else if (!valid.includes(rid)) valid.push(rid);
+    }
+    book.related = valid;
   });
 
   return { books, issues };

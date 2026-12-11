@@ -977,6 +977,15 @@
       ]
     },
     {
+      "id": "short-story",
+      "label": "داستان کوتاه",
+      "aliases": [
+        "تک داستان",
+        "داستان برق آسا",
+        "short story"
+      ]
+    },
+    {
       "id": "graphic",
       "label": "رمان مصور",
       "aliases": [

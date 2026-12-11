@@ -334,7 +334,7 @@ export function sheetView(book, ctx, { item, similar, summary, expanded }) {
       </div>
     </div>
     ${similar.length ? html`<section class="similar"><h3>اگه این به دلت نشست</h3><div class="similar__row">
-      ${similar.map(({ book: s }) => html`<button type="button" class="mini" data-act="open" data-id="${s.id}">${coverView(s, ctx.summaryFor(s.id), { size: 'sm' })}<span>${s.title}</span></button>`)}
+      ${similar.map(({ book: s, related }) => html`<button type="button" class="mini ${related ? 'mini--related' : ''}" data-act="open" data-id="${s.id}">${coverView(s, ctx.summaryFor(s.id), { size: 'sm' })}<span class="mini__title">${s.title}</span>${related ? html`<small class="mini__sub">${s.author}</small>` : ''}</button>`)}
     </div></section>` : ''}
   `;
 }

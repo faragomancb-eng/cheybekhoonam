@@ -436,9 +436,13 @@ dialog { color: inherit; }
 .sheet__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .similar { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
 .similar h3 { margin: 0 0 16px; font-size: 1.1rem; }
-.similar__row { display: grid; grid-auto-flow: column; grid-auto-columns: 112px; gap: 16px; overflow-x: auto; padding-bottom: 8px; }
-.mini { border: 0; background: none; padding: 0; text-align: start; display: grid; gap: 8px; font-size: 0.86rem; color: var(--parchment-2); }
-.mini:hover { color: var(--parchment); }
+.similar__row { display: grid; grid-auto-flow: column; grid-auto-columns: 112px; gap: 16px; overflow-x: auto; padding: 4px 2px 8px; }
+.mini { border: 0; background: none; padding: 0; text-align: start; display: grid; align-content: start; gap: 6px; font-size: 0.86rem; color: var(--parchment-2); transition: color 0.18s, transform 0.2s var(--ease); }
+.mini:hover { color: var(--parchment); transform: translateY(-2px); }
+.mini__title { line-height: 1.45; }
+.mini__sub { font-size: 0.74rem; color: var(--saffron-hi); opacity: 0.88; margin-top: -2px; }
+.mini--related .cover { outline: 1px solid rgb(234 168 70 / 0.52); outline-offset: 2px; box-shadow: 0 12px 26px -10px rgb(234 168 70 / 0.28), 0 10px 24px -10px rgb(0 0 0 / 0.75); }
+.mini--related .mini__title { color: var(--moon); font-weight: 600; }
 
 /* Shelf */
 .tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: var(--ink-950); border: 1px solid var(--line); border-radius: var(--r-sm); width: fit-content; margin: 16px 0; }

@@ -92,3 +92,28 @@ test('unsafe links from the books file are dropped', () => {
   assert.equal(b.link, '');
   assert.equal(b.cover, 'assets/covers/z.jpg');
 });
+
+test('curated related links pin companions first in similarTo and drop unknown IDs', () => {
+  const trio = ['dont-look-behind-you', 'hall-of-mirrors', 'letter-to-a-phoenix'];
+  for (const id of trio) {
+    const book = books.find((b) => b.id === id);
+    assert.ok(book, `missing ${id}`);
+    assert.match(book.link, /^https:\/\/www\.asbpub\.ir\/short-story\/fredric-brown\//);
+    assert.doesNotMatch(`${book.summary} ${book.note} ${book.quote}`, /تومان|قیمت|حمایت ویژه/);
+    const sim = rec.similarTo(id, { limit: 6 });
+    assert.equal(sim.length, 6);
+    const others = trio.filter((x) => x !== id);
+    assert.deepEqual(sim.slice(0, 2).map((s) => s.book.id).sort(), others.sort());
+    assert.ok(sim[0].related && sim[1].related && !sim[2].related);
+    // Hidden companion is skipped cleanly while preserving limit
+    const simHidden = rec.similarTo(id, { limit: 6, hidden: new Set([others[0]]) });
+    assert.equal(simHidden.length, 6);
+    assert.equal(simHidden[0].book.id, others[1]);
+    assert.ok(!simHidden.some((s) => s.book.id === others[0]));
+  }
+  const { books: [checked], issues: relIssues } = buildCatalog([
+    { id: 'a', title: 'الف', author: 'ن', genres: ['sf'], moods: ['dark'], related: ['a', 'missing-id'] },
+  ], vocab);
+  assert.deepEqual(checked.related, []);
+  assert.equal(relIssues.filter((i) => i.field === 'related').length, 2);
+});

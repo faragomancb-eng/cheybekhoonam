@@ -400,13 +400,22 @@ export class Recommender {
     return best;
   }
 
-  /** Books similar to one book, diversified. */
+  /** Books similar to one book, pinning curated `related` companions first. */
   similarTo(bookId, { limit = 6, hidden = new Set() } = {}) {
+    const src = this.byId.get(bookId);
+    const pinnedIds = new Set();
+    const pinned = [];
+    for (const rid of src?.related ?? []) {
+      if (rid === bookId || hidden.has(rid) || pinnedIds.has(rid)) continue;
+      const b = this.byId.get(rid);
+      if (b) { pinnedIds.add(rid); pinned.push({ book: b, score: 1, related: true }); }
+    }
+    if (pinned.length >= limit) return pinned.slice(0, limit);
     const items = this.books
-      .filter((b) => b.id !== bookId && !hidden.has(b.id))
+      .filter((b) => b.id !== bookId && !hidden.has(b.id) && !pinnedIds.has(b.id))
       .map((b) => ({ book: b, score: this.similarity(bookId, b.id) }))
       .sort((a, b) => b.score - a.score);
-    return this.#diversify(items, Math.min(items.length, 18), 0.85).slice(0, limit);
+    return [...pinned, ...this.#diversify(items, Math.min(items.length, 18), 0.85)].slice(0, limit);
   }
 
   /** A surprise pick from the reader's current best matches. */
