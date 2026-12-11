@@ -18,6 +18,7 @@ export const CONFIG = {
   novelCoversUrl: './data/novel-covers.json',
   novelSummariesDir: './data/novel-summaries/',
   feedUrl: './data/feed.json',
+  reviewsUrl: './data/reviews.json',
 
   /** Live summary lookup in the visitor's browser when a book has no prebuilt summary. */
   liveSummaries: true,

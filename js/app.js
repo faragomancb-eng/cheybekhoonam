@@ -98,12 +98,14 @@ class App {
     installCoverFallbacks(document);
     this.#bindBackdrop();
     try {
-      const [booksText, vocabText, coversText, feedText] = await Promise.all([
+      const [booksText, vocabText, coversText, feedText, reviewsText] = await Promise.all([
         fetchText(CONFIG.booksUrl), fetchText(CONFIG.vocabUrl),
         fetchText(CONFIG.coversUrl, { optional: true }), fetchText(CONFIG.feedUrl, { optional: true }),
+        fetchText(CONFIG.reviewsUrl, { optional: true }),
       ]);
       this.catalogs.books = this.#buildSection(CONFIG.booksUrl, booksText, vocabText, coversText, CONFIG.summariesDir);
       this.feed = feedText ? JSON.parse(feedText) : [];
+      this.reviews = reviewsText ? JSON.parse(reviewsText) : {};
     } catch (err) {
       console.error(err);
       mount($('#results'), html`<div class="empty"><h2 class="display">فهرست کتاب‌ها باز نشد</h2><p>اینترنتت رو چک کن و صفحه رو دوباره باز کن.</p></div>`);
@@ -249,6 +251,7 @@ class App {
       // Cards only need the cover; the full summary arrives when an item is opened.
       summaryFor: (id) => this.summaries.get(id)?.data ?? (this.allCovers[id] ? { cover: this.allCovers[id] } : null),
       summaryState: (id) => this.summaries.get(id),
+      reviewFor: (id) => this.reviews?.[id] ?? null,
     };
   }
 

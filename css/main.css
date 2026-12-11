@@ -552,3 +552,44 @@ body.is-loading .results { opacity: 0.6; }
 .story__img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .story__actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .story__hint { font-size: 0.82rem; margin: 10px 0 0; }
+
+/* ---------- Faragoman review card & static SEO discovery hub on homepage ---------- */
+.review-card {
+  display: grid; gap: 4px; margin-top: 16px; padding: 13px 16px; border-radius: var(--r-md);
+  background: linear-gradient(135deg, rgb(234 168 70 / 0.13), rgb(17 26 48 / 0.85));
+  border: 1px solid rgb(234 168 70 / 0.42); text-decoration: none; color: var(--parchment);
+  transition: border-color 0.2s, transform 0.2s var(--ease);
+}
+.review-card:hover { border-color: var(--saffron-hi); transform: translateY(-1px); }
+.review-card span { font-size: 0.78rem; color: var(--saffron-hi); font-weight: 600; }
+.review-card strong { font-size: 0.96rem; color: var(--moon); }
+
+.seo-hub {
+  margin: 32px 0 0; padding: clamp(20px, 3vw, 28px);
+  background: rgb(17 26 48 / 0.94); border: 1px solid var(--line); border-radius: var(--r-lg);
+  display: grid; gap: 24px;
+}
+.seo-hub__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.seo-hub h2 { margin: 0; font-size: clamp(1.35rem, 2.8vw, 1.75rem); color: var(--moon); line-height: 1.4; }
+.seo-hub__sub { margin: 4px 0 0; color: var(--parchment-3); font-size: 0.9rem; }
+.seo-hub__links { display: flex; flex-wrap: wrap; gap: 8px; }
+.seo-hub__pill {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px;
+  border-radius: 999px; border: 1px solid var(--line-strong); background: rgb(13 20 38 / 0.75);
+  color: var(--parchment-2); text-decoration: none; font-size: 0.88rem;
+  transition: border-color 0.18s, color 0.18s, background-color 0.18s;
+}
+.seo-hub__pill:hover { border-color: rgb(234 168 70 / 0.5); color: var(--moon); background: rgb(234 168 70 / 0.1); }
+.seo-hub__pill small { color: var(--parchment-3); font-size: 0.76rem; }
+.seo-hub__books { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.seo-hub__book {
+  display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--r-md);
+  background: rgb(13 20 38 / 0.72); border: 1px solid var(--line); text-decoration: none; color: inherit;
+  transition: border-color 0.18s, transform 0.18s var(--ease);
+}
+.seo-hub__book:hover { border-color: rgb(234 168 70 / 0.45); transform: translateY(-2px); }
+.seo-hub__book strong { color: var(--moon); font-size: 0.92rem; line-height: 1.45; }
+.seo-hub__book small { color: var(--parchment-3); font-size: 0.78rem; }
+.footer__nav { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 12px 0 0; }
+.footer__nav a { color: var(--parchment-2); text-decoration: none; font-size: 0.88rem; }
+.footer__nav a:hover { color: var(--moon); text-decoration: underline; }

@@ -10,6 +10,8 @@
     "test": "node --test tests/*.test.mjs",
     "validate": "node tools/validate.mjs",
     "prefetch": "node tools/prefetch.mjs",
-    "check": "npm run validate && npm test"
+    "build": "node tools/build-seo.mjs",
+    "verify:seo": "node tools/verify-seo.mjs",
+    "check": "npm run validate && npm test && npm run build && npm run verify:seo"
   }
 }

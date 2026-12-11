@@ -93,3 +93,11 @@ try {
 } catch (err) {
   console.log(`feed: دریافت نشد (${err.message}) — بخش «تازه‌ها» نمایش داده نمی‌شود.`);
 }
+
+// In GitHub Actions (Pages deploy uploads `.`), build & verify static SEO pages in-place without committing them.
+if (process.env.GITHUB_ACTIONS === 'true' || args.includes('--build-seo')) {
+  const { buildSeo } = await import('./build-seo.mjs');
+  const { verifySeo } = await import('./verify-seo.mjs');
+  await buildSeo({ outDir: root, copyAssets: false });
+  await verifySeo({ distDir: root });
+}

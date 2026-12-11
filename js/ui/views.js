@@ -325,10 +325,12 @@ export function sheetView(book, ctx, { item, similar, summary, expanded }) {
         ${book.films.length ? html`<p class="sheet__line"><strong>اگه این‌ها رو دیدی و دوست داشتی:</strong> ${book.films.join('، ')}</p>` : ''}
         ${book.awards.length ? html`<p class="sheet__line"><strong>جایزه‌ها:</strong> ${book.awards.join('، ')}</p>` : ''}
         ${book.warnings.length ? html`<details class="warn"><summary>${icon('warning', { size: 16 })} هشدار محتوا (بدون لو رفتن داستان)</summary><p>${book.warnings.map((w) => label('warnings', w)).join('، ')}</p></details>` : ''}
+        ${(() => { const rev = ctx.reviewFor?.(book.id); return rev ? html`<a class="review-card" href="${rev.url}" target="_blank" rel="noopener"><span>نقد و بررسی در مجله‌ی فراگمان</span><strong>${rev.title}</strong></a>` : ''; })()}
         <div class="sheet__actions">
           <button type="button" class="btn btn--primary" data-act="like-this" data-id="${book.id}">شبیه این پیدا کن</button>
           <button type="button" class="btn btn--ghost" data-act="story" data-id="${book.id}" data-kind="book">${STORY_ICON}<span>کارت استوری</span></button>
           <button type="button" class="btn btn--ghost" data-act="copy-book" data-id="${book.id}">${icon('link', { size: 18 })}<span>${isNovel ? 'لینک این ناول' : 'لینک این کتاب'}</span></button>
+          <a class="btn btn--ghost" href="/${isNovel ? 'novels' : 'books'}/${book.id}">${icon('arrow', { size: 18 })}<span>صفحه‌ی کامل</span></a>
           ${book.link ? html`<a class="btn btn--ghost" href="${book.link}" target="_blank" rel="noopener">${icon('book', { size: 18 })}<span>تهیه‌ی کتاب</span></a>` : ''}
         </div>
       </div>

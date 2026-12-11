@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { normalize, tokenize, toLatinDigits } from '../js/core/text.js';
+import { normalizeSearchText, scoreSearchMatch } from '../js/core/search-norm.js';
 import { buildVocab, buildCatalog, parseCsv } from '../js/core/catalog.js';
 import { compileLexicon, parseIntent } from '../js/engine/intent.js';
 import { Recommender } from '../js/engine/recommender.js';
@@ -116,4 +117,42 @@ test('curated related links pin companions first in similarTo and drop unknown I
   ], vocab);
   assert.deepEqual(checked.related, []);
   assert.equal(relIssues.filter((i) => i.field === 'related').length, 2);
+});
+
+test('search normalizer handles Arabic variants, diacritics, ZWNJ and Persian digits', () => {
+  assert.deepEqual(normalizeSearchText('تِرس اهل درياي زمردين'), { spaced: 'ترس اهل دریای زمردین', compact: 'ترساهلدریایزمردین' });
+  assert.equal(normalizeSearchText('نقره‌ریس').compact, normalizeSearchText('نقره ریس').compact);
+  assert.equal(normalizeSearchText('نقره‌ریس').compact, normalizeSearchText('نقرهریس').compact);
+  assert.equal(normalizeSearchText('۱Q۸۴').spaced, '1q84');
+  const recItem = {
+    titleFa: normalizeSearchText('پیرانزی'),
+    titleEn: normalizeSearchText('Piranesi'),
+    aliases: normalizeSearchText(''),
+    author: normalizeSearchText('سوزانا کلارک Susanna Clarke'),
+    tags: normalizeSearchText('فانتزی رازآلود'),
+    extra: normalizeSearchText(''),
+    all: normalizeSearchText('پیرانزی Piranesi سوزانا کلارک Susanna Clarke فانتزی رازآلود').spaced,
+  };
+  assert.ok(scoreSearchMatch(recItem, normalizeSearchText('پيرانزي')) > 10);
+  assert.ok(scoreSearchMatch(recItem, normalizeSearchText('پیرانزی کلارک')) > 0);
+  assert.equal(scoreSearchMatch(recItem, normalizeSearchText('کاملا نامرتبط')), 0);
+});
+
+test('reviews.json and lists.json reference valid catalog IDs and clean URLs', () => {
+  const reviews = read('data/reviews.json');
+  const idSet = new Set(books.map((b) => b.id));
+  assert.ok(Object.keys(reviews).length >= 25);
+  for (const [id, rev] of Object.entries(reviews)) {
+    assert.ok(idSet.has(id), `reviews.json unknown book id: ${id}`);
+    assert.match(rev.url, /^https:\/\/faragomancb\.ir\//);
+    assert.ok(rev.title && rev.title.length >= 5);
+  }
+  const lists = read('data/lists.json');
+  assert.ok(lists.length >= 18);
+  const slugs = new Set();
+  for (const l of lists) {
+    assert.match(l.slug, /^[a-z0-9-]+$/);
+    assert.ok(!slugs.has(l.slug), `duplicate list slug: ${l.slug}`);
+    slugs.add(l.slug);
+  }
 });
