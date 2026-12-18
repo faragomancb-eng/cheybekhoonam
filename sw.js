@@ -4,7 +4,7 @@
  *  - fonts, images, css, js: stale-while-revalidate
  * Bump VERSION when you change this file's strategy; normal content edits don't need it.
  */
-const VERSION = 'v6';
+const VERSION = 'v7';
 const CACHE = `chibekhoonam-${VERSION}`;
 const CORE = ['./', './index.html', './css/main.css', './js/app.js', './data/books.json', './data/vocab.json', './assets/img/hero-night.webp'];
 
@@ -21,6 +21,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // never cache third-party APIs here
+  if (url.pathname === '/maze' || url.pathname.startsWith('/maze/')) return; // let Triwizard Maze manage itself
 
   const networkFirst = req.mode === 'navigate' || url.pathname.endsWith('.json') || url.pathname.endsWith('.csv');
   if (networkFirst) {
