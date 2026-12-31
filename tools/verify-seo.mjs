@@ -178,7 +178,7 @@ export async function verifySeo({ distDir = DEFAULT_DIST } = {}) {
   for (const id of ['dont-look-behind-you', 'hall-of-mirrors', 'letter-to-a-phoenix']) {
     const html = await fs.readFile(path.join(DIST, 'books', `${id}.html`), 'utf8');
     assert.ok(sitemapSet.has(`${SITE_URL}/books/${id}`), `${id} missing from sitemap.xml`);
-    assert.ok(html.includes(`https://www.asbpub.ir/short-story/fredric-brown/${id}`), `${id} missing asbpub link`);
+    assert.ok(html.includes(`https://www.asbpub.org/short-story/fredric-brown/${id}`), `${id} missing asbpub link`);
     assert.ok(!/تومان|قیمت|حمایت ویژه/.test(html), `${id} leaked price text`);
     for (const other of ['dont-look-behind-you', 'hall-of-mirrors', 'letter-to-a-phoenix']) {
       if (other !== id) assert.ok(html.includes(`href="/books/${other}"`), `${id} missing static link to ${other}`);

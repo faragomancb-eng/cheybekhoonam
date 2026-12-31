@@ -99,7 +99,7 @@ test('curated related links pin companions first in similarTo and drop unknown I
   for (const id of trio) {
     const book = books.find((b) => b.id === id);
     assert.ok(book, `missing ${id}`);
-    assert.match(book.link, /^https:\/\/www\.asbpub\.ir\/short-story\/fredric-brown\//);
+    assert.match(book.link, /^https:\/\/www\.asbpub\.org\/short-story\/fredric-brown\//);
     assert.doesNotMatch(`${book.summary} ${book.note} ${book.quote}`, /تومان|قیمت|حمایت ویژه/);
     const sim = rec.similarTo(id, { limit: 6 });
     assert.equal(sim.length, 6);
